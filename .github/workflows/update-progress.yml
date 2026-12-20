@@ -1,0 +1,50 @@
+name: Update Python 500 Progress
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: python500-progress-main
+  cancel-in-progress: false
+
+jobs:
+  update-progress:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Count solutions and update README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # If another push happens during this run, retry with the latest main.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/update_progress.py
+
+            if git diff --quiet -- README.md; then
+              echo "README already up to date."
+              exit 0
+            fi
+
+            git add README.md
+            git commit -m "Update Python 500 progress"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Unable to push README update after three attempts."
+          exit 1
