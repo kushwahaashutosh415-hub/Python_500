@@ -155,3 +155,16 @@ consider giving it a star!
 **Made with ❤️ by Ashutosh Kushwaha**
 
 </div>
+
+
+<!-- PYTHON500_PROGRESS_START -->
+
+## 🐍 Python 500 — Progress
+
+| Solved | Remaining | Target | Progress |
+| :---: | :---: | :---: | :---: |
+| **1** | **499** | **500** | **0.2%** |
+
+`░░░░░░░░░░░░░░░░░░░░░░░░░` **1/500**
+
+<!-- PYTHON500_PROGRESS_END -->
